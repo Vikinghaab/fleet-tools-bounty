@@ -1,0 +1,13 @@
+{
+  "max_parallelism": 4,
+  "tasks": [
+    {"id": "task1", "command": "echo 'Hello from task 1'", "timeout": 10},
+    {"id": "task2", "command": "echo 'Hello from task 2'", "timeout": 10},
+    {"id": "task3", "command": "echo 'Hello from task 3'", "timeout": 10},
+    {"id": "task4", "command": "echo 'Hello from task 4'", "timeout": 10},
+    {"id": "task5", "command": "sleep 1 && echo 'Done after 1s'", "timeout": 10},
+    {"id": "task6", "command": "echo 'Quick task 6'", "timeout": 10},
+    {"id": "task7", "command": "sleep 0.5 && echo 'Half second task'", "timeout": 10},
+    {"id": "task8", "command": "echo 'Final task 8'", "timeout": 10}
+  ]
+}

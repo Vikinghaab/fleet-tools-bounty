@@ -1,0 +1,13 @@
+{
+  "max_parallelism": 4,
+  "tasks": [
+    {"id": "setup_db", "command": "echo 'Setting up database'", "timeout": 10},
+    {"id": "setup_cache", "command": "echo 'Setting up cache'", "timeout": 10},
+    {"id": "migrate", "command": "echo 'Running migrations'", "timeout": 10, "depends_on": ["setup_db"]},
+    {"id": "seed", "command": "echo 'Seeding data'", "timeout": 10, "depends_on": ["migrate"]},
+    {"id": "warmup", "command": "echo 'Warming cache'", "timeout": 10, "depends_on": ["setup_cache", "seed"]},
+    {"id": "test_api", "command": "echo 'Testing API'", "timeout": 10, "depends_on": ["warmup"]},
+    {"id": "test_ui", "command": "echo 'Testing UI'", "timeout": 10, "depends_on": ["warmup"]},
+    {"id": "report", "command": "echo 'Generating report'", "timeout": 10, "depends_on": ["test_api", "test_ui"]}
+  ]
+}

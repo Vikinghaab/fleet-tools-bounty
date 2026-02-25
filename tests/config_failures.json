@@ -1,0 +1,13 @@
+{
+  "max_parallelism": 2,
+  "tasks": [
+    {"id": "ok_task", "command": "echo 'This works'", "timeout": 10},
+    {"id": "fail_task", "command": "exit 1", "timeout": 10, "retries": 2, "backoff_base": 1.0},
+    {"id": "timeout_task", "command": "sleep 30", "timeout": 2},
+    {"id": "stderr_task", "command": "echo 'error msg' >&2 && exit 0", "timeout": 10},
+    {"id": "ok_task2", "command": "echo 'Also works'", "timeout": 10},
+    {"id": "mixed", "command": "echo 'stdout' && echo 'stderr' >&2", "timeout": 10},
+    {"id": "retry_success", "command": "test -f /tmp/_fleet_retry && echo 'ok' || (touch /tmp/_fleet_retry && exit 1)", "timeout": 10, "retries": 1},
+    {"id": "large_output", "command": "seq 1 100", "timeout": 10}
+  ]
+}
