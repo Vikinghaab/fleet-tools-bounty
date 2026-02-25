@@ -1,0 +1,5 @@
+[
+  {"record_id": "local_001", "name": "First Record", "date": "2026-02-25T10:00:00Z", "value": 100},
+  {"record_id": "local_002", "name": "Second Record", "date": "2026-02-25T11:30:00Z", "value": 200},
+  {"record_id": "local_003", "name": "Third Record", "date": "2026-02-25T12:15:00Z", "value": 150}
+]

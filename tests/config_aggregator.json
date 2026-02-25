@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "id": "github_events",
+      "type": "rest",
+      "url": "https://api.github.com/events?per_page=30",
+      "timeout": 10,
+      "field_map": {
+        "id": "id",
+        "type": "event_type",
+        "created_at": "timestamp"
+      }
+    },
+    {
+      "id": "local_data",
+      "type": "file",
+      "path": "tests/sample_data.json",
+      "field_map": {
+        "record_id": "id",
+        "name": "title",
+        "date": "timestamp"
+      }
+    }
+  ],
+  "output_path": "/tmp/aggregator_output.json",
+  "sort_by": "timestamp",
+  "deduplicate_by": "id"
+}
